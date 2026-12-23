@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Au petit Village-Figurines Gauloises</title>
+    <link rel=""styleseet" href=""style.css"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<style>
+    html{
+        scroll-behavior:smooth;
+    }
+    .font-display{
+        font-family:'Georgia', 'Times New Roman', Times, serif;
+    }
+body{
+    background-color: #f9f0d9;
+    color: #151217;
+}
+.hero-pattern{
+    background-image: radial-gradient(#fdd90b  1.5px, transparent 1.5px);
+    background-size:28px 28px;
+}
+.card-shadow{
+    box-shadow:6px 6px 0px #151217;
+}
+.card-shadow:hover{
+    box-shadow: 10px 10px 0px #da001e;
+}
+.btn-shadow{
+    box-shadow: 3px 3px 0px #151217;
+}
+.btn-shadow:active{
+    transform: translate(2px 2px);
+}
+box-shadow: 1px 1px 0px #151217;
+.btn-shadow-gold{
+    box-shadow: 4px 4px 0px #fdd90b;
+}
+@keyframes bounceIn{
+    0%, 100%{ transform: translate(-50%, 0);
+    }
+    50%{
+        transform: translate(-50%, -6px);
+    }
+}
+.toast-anim{
+    animation: bounceIn 0.8s ease-in-out infinite;
+}
+</style>
+    <body class="min-h -screem flex flex-col font-sans selection:bg-[#fdd90b]
+    selection:text-[#151217]">
+    <!--EN-TËTE-->
+    <header class="sticky top-0 z-40 bg-[#f9f0d9]/95 backdrop-blur-md
+    border-b-4 border-[#da001e] shadow-md">
+    <div class="max-w-7xl max-auto px-4 sm: px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <!--Logo-->
+            <a href="#Accueil" class="flex-items-center gap-3 group focus :outline-none"></a>
+        <div class="w-12 h-12 roundel-full bg-[#da001e] border-2 border-[#151217] flex items-center
+        justify-centershadow-sm group-hover:scale-105 transition-transform">
+        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none">
+            <path d="M16 42C16 28 24 20 32 20C40 20 48 28 48 42H16Z" fill="#fdd90b"
+            stroke="151217" stroke-wirth="3"/>
+            <path d="M16 32L6 20C8 28 11 33 16 36" fill="#f9f0d9" stroke="151217"
+            stroke-width="2.5"
+            stroke-liejoin="round"/>
+            <rect x="14" y="40" width="36" height="6" rx="3"
+            fill="#da001e" stroke="151217"
+            stroke-width="2.5"/>
+        </svg>
+        </div>
+        </div>
+    </div>
+<div class="flex flex-col">
+    <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-
+    [#da001e] leading-none">Au petit Village</span>
+    <span class="text-xs font-semibold uppercase tracking-widest text-[#151217]
+    /80">Figurines Gauloises</span>
+</div>
+    </header>
+<!--Navigation Desktop-->
+<nav class="hidden md:flex items-center gap-8 font-bold text-base">
+    <a href="#accueil" class="hover:text-[#da001e]
+    transition-colors">Accueil</a>
+    <a href="#catalogue" class="hover:text-[#da001e]
+    transition-colors">Catalogue</a>
+    <a href="#a-propos" class="hover:text-[#da001e]
+    transition-colors">A propos</a>
+    <a href="contact" class="hover:text-[#da001e]
+    transition-colors">Contact</a>
+</nav>
+<!--panier & Menu Mobile-->
+<div class="flex items-center gap-3">
+    <button type="button" id="card-toggle-btn" class="btn-shadow relative
+    flex items-center gap-2 bg-[#fdd90b] hover: bg-[#f0cd05] text-[#151217]
+    fgont-bold px-4 py-2.5 rounded-full border-2 borsert-[#151217] transition-all
+    cursor-pointer" arial-label="ouvrir le panier">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" strocke-width="2.5"
+    viewbox="0 0 24 24">
+    <path stroke-linecap="round"
+    stroke-linejoin="round" d="M3 3h21.4 2M7 13h1014-8h5.4M7 13L5.45M7 131-2.293c
+     -.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 20 000-4zm-8 2a2 2 0 11-4 02 2 0 014 0z"/>
+</svg>
+<span class="hidden sm:inline">Panier</span>
+<span id="cart-badge" class="hidden items-center justify-center min-w-[1.5rem] h-6 px-1.5 text-xs
+font-black bg-[#da001e] text-[#f9f0d9] rounded-full border
+border-[#151217]">0</span>
+</button>
+<button type="button" id="mobile-menu-btn" class="md:hidden p-2 round-Lg border-2
+border-[#151217] bg-[#f9f0d9] hover:bg-[#fdd90b]
+transition-color cursor-pointer" aria-label="Menu de navigation">
+<svg id="mobile-menu-icon" class="w-6" fill="none" stroke="currentColor
+stroke-width=2.5" viewBox="0 0 24 24">
+<path stroke-linecap="round stroke-linejoin=round" d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+<!--Menu Mobile-->
+<nav id="mobile-menu"
+ class="hidden md:hidden py-4 border-t-2 border-[#151217]/15 flex-col: gap-3 font-bold text-lg">
+ <a href="#accueil" class="mobile-link px-2 py-1 hover:text-[#da001e]">Accueil</a>
+<a href="#catalogue" class="mobile-link px-2 py-1 hover:text-[#da001e]">Catalogue</a>
+<a href="#a propos" class="mobile-link px-2  py-1 hover:text-[#da001e]">A propos</a>
+<a href="#contact" class="mobile-link px-2 py-1 hover:text-[#da001e]">Contact</a>
+</nav>
+</header>
+<!--Notification Toast-->
+<div id="toast" class="hidden fixed bottom-6 left-1/2
+6 translate-x-1/2 z-50 bg-[#151217] text-[#fdd90b] px-6 py-3 round-full border-2
+border-[#fdd90b] shadow-xl font-bold items-center gap-2 toast-anim">
+<svg class="w-5 h-5 text-[#fdd90b]"" fill="none" stroke="currentColor" stroke-width="3"
+viewBox="0 0 24 24">
+<path stroke-linecap="round stroke-linejoin=round" d="M5 13144L19 7"/>
+</svg>
+<span id="toast-text"></span>
+</div>
+<main class="flex-1">
+    <!--SECTION HERO-->
+    <section id="accueil" class="relative overflow-hidden bg-[#151217] text-[#f9f0d9]
+        py-16 sm:py-24 border-b-4 border-[#fdd90b]">
+        <div class="hero-pattern absolute inset-0 opacity-10 pointer-events-none"></div>
+        <div class="relative max-w-7 mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1
+        lg:grid-cols-12 gap-10 items-center"></div>
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left"></div>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#da001e]
+        text-[#f9f0d9] text-sm font-bold tracking-wide uppercase border border-[#fdd90b]"></div>
+        <span>Artisanat fait main</span>
+        <span>.</span>
+        <span>Armorique</span>
+        <h1 class="font-display text-4L sm:text-5L lg:text-6l font-black leading-tight text-[#fdd90b]
+        ">Au petit village</h1>
+        <p class="text-lg sm:text-xl text-[#f9f0d9]/90 leading-relaxed max-w-2l max-auto lg:mx-0">
+            Redécouvrez la magie des célèbres aventures gauloises grâce à nos figurines
+            <strong class="text-[#fdd90b]">sculpées et peintes à la main</strong>
+            un savoir faire artisanal unique conçu pour les nostalgiques, collectionneurset 
+            passionnés de la bande dessiné
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify start pt-2"></div>
+        <a href="#catalogue" class="btn-shadow-gold inline-flex items-center justify-center
+        gap-2 px-8 py-3.5 round-full bg-[#da001e] hover:bg-[#b80019] text-[#f9f0d9] font-extrabold
+        text-lg border-2 border-[#fdd90b] transition-all">Découvrir la collection
+        <svg class="w-5 h-5" fill="none" stroke="currentClor" stroke-width="2.5 viewBox=0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 91-7 7-7-7"/>
+        </svg>
+    </a>
+   <a href="a-propos" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full
+   bg-transdparent hover:bg-[#f9f0d9]/10 text-[#f9f0d9] font-bold text-lg borger-2 border-[#f9f0d9]
+   /40 transition-color">Notre savoir faire</a> 
+   <div class="lg:col-span-5 flex justify-center"></div>
+   <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3X1 bg-[#f9f0d9]
+   border-4 border-[#fdd90e] flex flex-col items-center justify-center p-6
+   rotate-1 hover:rotate-O transition-transform duration-300">
+   <svg viewBox="0 0 200 180" class="w-full h-full">
+    <path d="M55 155 165  55 Q80 25 100 35 Q118 45 125 Z " fill="#9ca3af
+    stroke-linejoin=round"/>
+    <ellipse cx="135" cy="128" ry="12" fill="#22c55e" stroke="#151217" stroke-width="4"/>
+    <path d="M97 128 C97 165, 173 165, 173 128 Z" fill="#374151" stroke="#151217
+    stroke-width=4"/>
+    <circle cx="122" cy="110" r="6" fill="#86efac" stroke="#151217" stroke-width="2.5"/>
+    <circle cx="140" cy="96" r="8" fill="#86efac" stroke="#151217" stroke-width="2.5"/>
+    <circle cx="152" cy="113" r="4" fill="#86efac" stroke="151217" stroke-width="2"/>
+    <path d="M35 155 C35 125 52 68 112 C84 112 101 125 101 155 Z" fill="#fdd90b
+    stroke=#151217" stroke-width="4"/>
+    <path d="M36 135 L14 115 C18 130 24 140 36 144" fill="#f9f0d9" stroke="#151217"
+    stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="31" y="148" width="74" height="10" r="5" fill="#da001" stroke="#151217"
+    strke-width="3.5"/>
+   </svg>
+   <span class="mt-2 px-3 py-1 rounded-full bg-[#151217] text-[#fdd90] text-xs font-extrabold
+   uppercase tracking-wider">Edition Collector 100% Résine</span>
+</div>
+    </section>
+    <!--SECTION CATALOGUE-->
+    <section id="catalogue" class="max-w-7l mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2l mx-auto mb-12">
+            <h2 class="font-display text-3l sm:text-4l font-black text-[#151217]
+            mb-3">Nos Figurines Artisanales</h2>
+            <div class="w-24 h-1.5 bg-[#da001e] mx-auto rounded-full mb-4">
+            <p class="text-[#151217]/80 text-base sm:text-lg">
+                Explorez notre galerie de heros irreductible.Utilisez la recherche ou triez par prix pour
+                trouver la pièce idéale.</p>
+            </div>
+        </div>
+        <!--Barre de recherche et tri-->
+        <div class="bg-white/70 border-2 border-[#151217] rounded-2l p-4 sm:p-5
+        shadow-[4px_4px_0px_#151217] mb-10 flex-row gap-4 items-stretch md:items-center
+        justify-between"></div>
+        <div class="relative flex-1">
+            <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2
+            text-[#151217]/60" fill="none" stroke="currentColor"
+            stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input type="text" id="search-input" placeholder="Rechercher une figurine (ex: Astéfix, Obelix, Idefix...)"
+            class="w-full pl-12 pr-10 py-3 rounded-xl bg-[#f9f0d9] border-2 border-[#151217] text-[#151217]/50"
+         font-semibold focus:outline-none focus:ring-[#da001e] transition-all"/>
+        <button type="button" id="clear-search-btn" class="hidden absolute right-3 top-1/2-translate-y-1/2
+        p-1 rounded-full hover:bg-[#da001e] hover:text-white transition-colors cursor-pointer"
+        aria-label="Effacer la recherche">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+    </button>
+        </div>
+        <div class="flex items-center gap-3">
+            <label for="sort-select" class="font-bold text-sm whitespace-nowrap text-[#151217]">
+                Trier par prix</label>
+                <select id="sort-select" class="px-4 py-3 rounded-xl bg-[#fdd90b]
+                border-2 border-[#151217] text-[#151217] font-bold focus:outline-none focus:ring-2
+                focus:ring-[#da001e] cursor-pointer">
+                <option value="default">Ordre par défaut</option>
+                <option value="asc">Prix croissant(€ € €)</option>
+                <option value="desc">Prix décroissant(€ € €)</option>
+            </select>
+        </div>
+        <!--Compteur de résultat-->
+        <div class="flex items-center justify-between mb-6 text-sm font-bold text-[#151217]/80">
+            <span id="results-count"></span>
+            <button type="button" id="reset-filter-btn" class="hidden text-[#da001e]
+            underline hover:no-underline cursor-pointer">Réinitialiser le filtre</button>
+        </div>
+        <!--Grille de produits-->
+        <div id="catalog-grid" class="grid grid-col-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        <!--Etat vide-->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white/60 rounded-2X1 
+        border-2 border-dashed border-[#151217]/40">
+        <p class="text-xl font-black text-[#151217] mb-2">Par Toutatis ! Aucune figurine trouvée.</p>
+        <p class="text-[#151217]/70mb-6">Essayez un autre nom comme<< Astérix >>, << Obélix >><br>
+             ou << Panoramix >>.</p>
+             <button type="button" id="empty-reset-btn" class="px-6 py-2.5 rounded-full bg-[#da001e]
+             text-[#f9f0d9] font-bold border-2 border-[#151217] hover:bg-[#b80019]
+             transition-colors cursor-pointer">Afficher tout le catalogue</button>
+        </div>
+    </section>
+    <!--SECTION A PROPOS-->
+    <section id="a-propos" class="bg-[#151217] text-[#f9f0d9] py-16 sm:py-20 border-y-4
+    border-[#da001e]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="gird grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="inline-block px-4 py-1 rounded-full bg-[#fdd90b]
+                text-[#151217] text-xs font-black uppercase tracking-widest">Notre Histoire</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black text[#f9f0d9b]">Un savoir-faire
+                    artisanale transmis avec passion </h2>
+                    <p class="text-[#f9f0d9]/90 leading-relaxed text-base sm:text-lg">
+                        Né de la nostalgie des lectures d'enfance et de l'amour du travail bien fait,
+                        l'atelier
+                        <strong class="text-[#fdd90b]">au petit Village </strong> façonne chaque
+                        figurine comme une véritable pièce de collection.
+                                            De la première esquisse en argile jusqu'au dernier 
+                         coup de pinceau, chaque détail est pensé pour rendre hommage à l'humour
+                         et au caractère des h"ros gaulois.</p>                    
+                    <p class="text-[#f9f0d9]/80 leading-relaxed">
+                        Nous utilisons exclusivement une résine haute densité respectueuse<br>
+                         des reliefs et des peintures acriliques mates offrant un rendu 
+                         chaleureux, intemporel et durable. </p>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="bg-[#f9f0d9] text-[#151217] p-6 rounded-2x1 border-2
+        border-[#fdd90b] shadow-[4px_4px_0px_#da001e]">
+        <div class="w-10 h-10 rounded-full bg-[#da001e]
+            text-[#f9f0d9] flex items-center justify-center font-black mb-3">1</div>
+            <h3 class="font-black text-lg mb-1">Sculpture originale</h3>
+            <p class="text-sm text-[#151217]/80">Chaque personnage est modélé
+                à la main dans notre atelier. </p>
+    </div>
+    </div>
+    <div class="bg-[#f9f0d9] text-[#151217] p-6 rounded-2x1 border-2 border-[#fdd90]
+    shadow-[4px_4px_0px_#da001e]">
+<div class="w-10 h-10 rounded-full bg-[#da001e]
+text-[f9f0d9] flex items-center justify-center font-black mb-3">2</div>
+<h3 class="font-black text-lg mb-1 ">Peinture au pinceau</h3>
+<p class="text-sm text-[#151217]/80">Finitions précises et teintes fidèles à l'univers classique.</p>
+</div>
+<div class="bg-[#f9f0d9b] text-[#151217] p-6 rounded-2x1 border-2 border-[#fdd90b]
+shadow-[4px_4px_0px_#da001e]">
+<div class="w-10 h-10 rounded-full bg-[#da001e] text-[#f9f0d9] flex items-center
+justify-center font-black mb-3">3</div>
+<h3 class="font-black text-lg mb-1">Edition numérotées</h3>
+<p class="text-sm text-[#151217]/80">Chaque pièce est livrée avec son certificat d'autenticité.</p>
+</div>
+<div class="bg-[#f9f0d9] text-[#151217] p-6 rounded-2x1 border-2 border-[#fdd90b] shadow-[#4px_4px_0px_#da001e]">
+    <div class="w-10 h-10 rounded-full bg-[#da001e] text-[#f9f0d9] flex items-center justify-center btn-shadow
+    font-black mb-3">4</div>
+    <h3 class="font-black text-lg mb-1">Emballage soigné </h3>
+    <p class="text-sm text-[#151217]/80">Protection renforcée pour un voyage sans encombre jusqu'a chez vous.</p>
+</div>
+</section>
+</main>
+<!--PIED DE PAGE-->
+<footer id="contact" class="bg-[#f9f0d9] text-[#151217] border-t-4 border-[#151217] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+    </div>
+    <h3 class="font-display text-2x1 font-black text-[#da001e] mb-3">Au petit village</h3>
+    <p class="text-sm text-[#151217]/80 leading-relaxed">Boutique artisanale de figurines inspirées 
+        des légendaires aventures gauloises.Fait avec passion pour tous les collectionnaires.</p>
+        <h4 class="font-black text-lg mb-3"></h4>
+        <ul class="space-y-2 text-sm text-[#151217]/80 font-meduim">
+            <li>12, Place du Mnhir, 29000 Armorique</li>
+            <li>Tél: <a href="tél:+3323456789" class="hover:text-[#da001e] underline">0123456789</a></li>
+            <li>Email : <a href="mailto:bonjour @au petitvillage.fr" class="hover:text-[#da001e]
+                underline">bonjour@aupetitvillage.fr</a></li>
+        </ul>
+        <h4 class="font-black text-lg mb-3">Suivez-nous</h4>
+        <div class="flex items-center gap-3">
+            <a href="#" class="w-10 h-10 rouded-full bg-[#151217] text-[#fdd90b] hover:bg-[#f9f0d9b]
+            flex items-center justify-center transition-colors" aria-label="Facbook">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="w-10 h-10 rounded-full bg-[#151217] text-[#fdd90b] hover:bg-[#da001e]
+        hover:text-[#f9f0d9] flex items-center justify-center transition-color" aria-label="Instagram">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"/>
+        </svg>
+    </a>
+    <a href="#" class="w-10 h-10 rounded-full bg-[#151217] text-[#fdd90b] hover:bg-[#da001e]
+    hover:text-[#f9f0d9] flex items-center justify-center transition-color" aria-label="X-Twitter">
+    <svg class="w-4h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M18.244 2.25h3.3081-7.227 8.26 8.502 11.24h16.171-5.214-6.817L4.99 21.75H1.6817.73-8
+        .835L1.254 2.25H8.814.713 6.231zm-1.1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </svg>
+</a>
+        </div>
+        <div class="border-t-2 border-[#151217]/15 pt-6 text-center text-xs font-bold text-[#151217]/60">
+            o 2026 Au petit Village Tous droits réservés. Artisanat fait main en France.
+        </div>
+</footer>
+<!--MODALE VUE DETAILLEE-->
+<div id="détail-modal" class="hidden fixed inset-0 z-50 items-center p-4 bg-[#151217]/75
+backdrop-blur-sm"></div>
+<div id="detail-modal-content" class="bg-[#f9f0d9] rounded-3x1 border-4 border-[#151217]
+shadow-[10px_10px_0px_#da001e] max-w-2x1 w-full overflow-hidden max-h-[90vh] flex flex-col"></div>
+<div class="flex items-center justify-between px-6 py-4 bg-[#151217] text-[#fdd90b]
+border-b-2 border-[#fdd90b]">
+<h3 id="modal-title" class="font-display text-2x1 font-black"></h3>
+<button type="button" id="close-modal-btn" class="p-1.5 rounded-full hover:bg-[#da001e]
+hover:text-[#f9f0d9] transition-color cursor-pointer" aria-label="Fermer la fiche produit">
+<svg class="w-6 h-6 fill=none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" d="M6 18L18 6M6 6L12 12"/>
+</svg>
+</button>
+
+</div>
+</div>
+</div>
+<div class="p-6 ovrerflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-6 items-center"></div>
+    <div id="modal-visuel" class="rounded-2xl border-2 border-[#151217 p-6 flex items-center
+    justify-between">
+    <span id="modal-role" class="text-xs font-black uppercase tracking-wider px-3 py-1
+    rounded-full bg-[#da001e] text-[#f9f0d9]"></span>
+    <span id="modal-price" class="text-2x1 font-black text-[#151217]"></span>
+<p id="modal-desc" class="text-sm leading-relaxed text-[#151217]/90"></p>
+    </div>
+<div class="bg-white/70 rounded-xl p-3 border border-[#151217]/20 text-xs space-y-1.5"></div>
+    <div class="flex justify-between">
+        <span class="font-bold text-[#151217]/70">Hauteur :</span>
+        <span id="modal-height" class="font-black"></span>
+</div>
+<div class="flex justify-between">
+    <span class="font-bold text-[#151217]/70">Matériau :</span>
+    <span id="modal-material" class="font-black"></span>
+</div>
+<button type="button" id="modal-add-btn" class="btn-shadow w-full py-3
+ px-6 rounded-xl bg-[#fdd90b] hover:bg-[#f0cd05] text-[#151217] font-black
+ text-base border-2 border-[#151217] transition-all cursor-pointer">Ajouter au panier</button>
+ <!--PANNEAU PANIER LATERAL-->
+ <div id="cart-drawer" class="hidden fixed  inset-0 z-50 justify-end bg-[#151217]/60 backdrop-blur-sm">
+ <div id="catrt-drawer-panel" class="w-full max-w-md bg-[#f9f0d9] h-full border-1-4 border-[#151217]
+ flex flex-col shadow-2xl">
+ <div class="flex items-center justify-between px-6 py-5 bg-[#151217] text-[#fdd90b]
+ border-b-4 border-[#da001e]">
+ <div class="flex items-center gap-2">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stoke-linecal="round" d="M3 3h21.4 2M7 13h1014-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63
+        -.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+    </svg>
+    <h3 id="cart-title" class="font-display text-2xl font-black">Mon panier (0)</h3>
+ </div>
+</div>
+</div>
+ </div>
+ <button type="button" id="close-cart-btn " class="p-1.5 rounded-full hover:bg-[#da001e]
+ hover:text-[#f9f0d9] transition-color cursor-pointer" aria-label="Fremer le panier">
+<svg class="w-6 h-6 fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+</svg>
+</button>
+<div class="p-6 overflow-y-auto grid-cols-1 sm:grid-cols-2 gap-6 items-center"></div>
+    <div id="modal-visual" class="rounded-2xl border-2 border-[#151217] p-6 flex items-center
+    justify-center h-64"></div>
+<div class="space-y-4"></div>
+    <div class="flex items-center justify-between">
+        <span id="modal-role" class="text-xs font-black uppercase tracking wider px-3 py-1
+        rounded-full bg-[#da001e] text-[#f9f0d9]"></span>
+        <span id="modal-price" class="text-2xl font-black text-[#151217]"></span> 
+        <p id="modal-desc" class="text-sm leading-relaxed text-[#151217]"></p>
+</div>
+<div class="bg-white/70 rounded-xl p-3 border border-[#151217]/20 text-xs space-y-1.5"></div>
+<div class="flex justify-between">
+    <span class="font-bold text-[#151217]/70">Hauteur :</span>
+    <span id="modal-height" class="font-black"></span>
+<div class="flex justify-between">
+    <span class="font-bold text-[#151217]/70">Materiau :</span>
+    <span id="modal-material" class="font-black">
+        <button type="button" id="modal-add-btn" class="btn-shadow w-full py-3 px-6
+        rounded-xl bg-[#fdd90b] hover:bg-[#f0cd05]- text[#151217] font-black
+        text-base border-2 border-[#151217] trasition-all cursor-pointer">Ajouter au panier</button>
+    </span>
+</div>
+<!--PANNEAU PANIER LATERAL-->
+<div id="cart-drawer" class="hidden fixed inset-0 z-50 justify-end bg-[#151217]/60 backdrop-blur-sm"></div>
+    <div id="cart-drawer-panel" class="w-full  max-w-md bg-[#f9f0d9] h-full border-1-4 border-[#151217]
+    flex flex-col shadow-2xl"></div>
+    <div class="flex items-center justify-between px-6 py-5 bg-[#151217] text-[#fdd90b]
+    border-b-4 border-[#da001e]"></div>
+    <div class="flex items-center gap-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h21.4 2M7 13h1014-8H45.4M7 13L5.4 5M7 131-2.293
+             2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <h3 id="cart-title" class="font-display text-2xl font-black">Mon panier (0)</h3> 
+</div>
+<button type="button" id="close-cart-btn" class="p-1.5 rounded-full hover:bg-[#da001e] hover:text-[#f9f0d9]
+transition-color cursor" aria-label="Fermer le panier">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round"
+    stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+</svg>
+</button>
+</div>
+<div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+<div id="cart-footer" class="hidden p-6 bg-white border-t-4 border-[#151217]
+space-y-4">
+<div class="flex items-center justify-between tet-xl font-black">
+    <span>Total :</span>
+    <span id="cart-total" class="text-[#da001e]">0,00 €</span>
+</div>
+</div>
+<button type="button" id="checkout-btn" class="btn-shadow w-full
+py-3.5 rounded-xl bg-[#da001e] hover:bg-[#b80019] text-[#f9f0d9]
+font-black text-lg border-2 border-[#151217] transition-all cursor-pointer">
+Valider la commande
+</button>
+<!--JAVASCRIPT-->
+<script>
+    //Illustrations SVG pour chaque personne
+    const svgs = {
+        asterix:
+        <svg viewBox="0 0120 120" class="w-full h-full"> 
+            <path d="M35 55 C35 28 85 28 85 55 Z" fill="#9ca3af" stroke="#151217
+            stroke-width="4"/>
+            <path d="M35 45 L10 28 C14 44 22 52 35 54" fill="#f9f0d9"stroke-#151217" stroke-width="3.5
+            stroke-linejoin="round"/>
+            <path d="M85 45 L110 28 C106 44 98 52 85 54" fill="#f9f0d9" stroke="#151217
+            stroke-width="3.5"
+            stroke-linejoin="round"/>
+            <circle cx="60" cy="68" r="24" fill="#fcd5b5" stroke="151217" stroke-width="4"/>
+            <circle cx="52" cy="62" r="3" fill="#1512317"/>
+            <circle cx="68" cy="62" r="3" fill="#151217"/>
+            <ellipse cx="60" cy="70" r="6" fill="#f8b4a0" stroke="#151217" stroke-width="3"/>
+            <path d="M32 82 Q48 74 60 80 Q72 74 88 82 Z" fill="#fdd90b" stroke="#151217
+            stroke-width="3.5"/>
+            <path d="M40 96 L80 96 L88 116 L32 116 Z" fill="#151217"/>
+            <rect x="38" y="102" width="44" height="8" rx="3" fill="#da001e"
+            stroke="#151217" stroke-width="2.5"/>
+            </svg>,
+            obelix:
+            <svg viewBox="0 0 120 120" class="w-full">
+                <path d="M32 45 Q20 65 28 80" fill="none" stroke="#c2410c"
+                stroke-width="8" stroke-linecap="round"/>
+                <path d="M88 45 Q100 65 92 80" fill="none" stroke="#c2410c"
+                stroke-width="8" strokelinecap="round"/>
+                <circle cx="60" cy="48" r="22" fill="fcd5b5" stroke="#151217"
+                stroke-width="4"/>
+                <path d="M40 58 Q50 52 60 56 Q70 52 80 58 Q70 66 60 61 Q50 66 40 58 Z"
+                fill="#ea580c" stroke="#151217" stroke-width="3"/>
+                <circle cx="53" cy="44" r="2.8" fill="#151217"/>
+                <circle cx="67" cy="44" r="2.8" fill="#151217"/>
+                <ellipse cx="60" cy="92" rx="363 ry="26" fill="#f9f0d9"
+                stroke="#151217" stroke-width="4"/>
+                <path d="M32 76 L32 108 M46 68 L46 116 M60 66 L60 118 M74 68 L74 116 M88 76 L88
+                108" stroke="#2563eb" stroke-width="5"/>
+                <rect x="26" y="88" width="68" height="10" rx="4" fill="#16a34a" stroke="#151217"
+                stroke-width="3"/>
+                </svg>,
+                idefix:
+                
+            }
+        }
+    }
+</script>
+</body>
+</html>
