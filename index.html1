@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>le village</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Le Village Gaulois</h1>
+        <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#le village">Le Village</a>
+        <a href="#activités">Activités</a>
+        <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section id="accueil" class="hero">
+        <h2>Bienvenue au petit village</h2>
+        <p>Découvrez un lieu plein de charme et d'histoire.</p>
+        <a href="#village" class="btn">Découvrir</a>
+    </section>
+    <section class="container">
+        <div class="grid">
+            <div class="grid-item">
+                <div class="card">
+                    <img src="https://picsum.photos/400/200? random=1" alt="card-image">
+                    <div class="card-inner">
+                        <h3 class="card-title">village</h3>
+                        <p class="catégory">lieu du village</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="gird-item">
+                <div class="card">
+                    <img src="https://picsum.photos/400/200? random=1" alt="card-image">
+                    <div class="card-inner">
+                        <h3 class="card-title">village</h3>
+                        <p class="catégory">lieu du village</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="grid-item">
+                <div class="card">
+                    <img src="https://picsum.photos/400/200? random=1" alt="card-image">
+                    <div class="card-inner">
+                        <h3 class="card-title">village</h3>
+                        <p class="catégory">lieu du village</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <h2>Notre village</h2>
+        <p>Au petit village est un endroit<br>
+             chaleureux ou tradition, nature<br>
+            et convivialité se rencontrent.</p>
+    </section>
+    <section id="activités">
+        <h2>Nos activités</h2>
+        <div class="cards">
+            <article class="card">
+                <h3>Découverte</h3>
+                <p>Explorer les beaux paysages du village.</p>
+            </article>
+            <article class="card">
+                <h3>Promenade</h3>
+                <p>Profitez des moments agréables dans la nature</p>
+            </article>
+        </div>
+    </section>
+    <section id="contact">
+        <h2>contactez-nous</h2>
+        <form id="contactForm">
+            <input type="text" id="Nom" placeholder="Votre Nom"required>
+            <input type="email" id="email" required>
+            <textarea id="message" placeholder="Votre message" required></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+        <p id="confirmation"></p>
+    </section>
+    <footer>
+        <p>2026 Au petit village - Tous droits réservés </p>
+    </footer>
+    <script src="script.js"></script>
+    
+</body>
+</html>
